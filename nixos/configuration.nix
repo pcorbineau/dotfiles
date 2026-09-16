@@ -9,6 +9,7 @@ in
   ];
 
   hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
   services.pipewire = {
     enable = true;
     pulse.enable = true;
@@ -110,6 +111,6 @@ in
     "flakes"
   ];
 
-  system.stateVersion = "25.05";
+  system.stateVersion = "26.05";
 
 }
