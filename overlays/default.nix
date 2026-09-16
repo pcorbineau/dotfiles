@@ -1,0 +1,3 @@
+[
+  ./copilot-lua.nix
+]
