@@ -5,6 +5,7 @@
     ./shell.nix
     ./git.nix
     ./nvim.nix
+    ./neovim.nix
     ./cli.nix
     ./noctalia.nix
     ./dev.nix
