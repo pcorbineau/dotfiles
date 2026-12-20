@@ -1,11 +1,19 @@
 { config, lib, pkgs, ... }:
 
 {
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
-    viAlias = true;
-    vimAlias = true;
+  # Install Neovim without home-manager's `programs.neovim`, because that module
+  # manages ~/.config/nvim/init.lua and would overwrite the init.lua of the
+  # pcorbineau/neovim git clone with a store symlink.
+  home.packages = [ pkgs.neovim ];
+
+  home.sessionVariables = {
+    EDITOR = "nvim";
+    VISUAL = "nvim";
+  };
+
+  programs.fish.shellAliases = {
+    vi = "nvim";
+    vim = "nvim";
   };
 
   # Keep the pcorbineau/neovim config as a normal, mutable git clone so that
