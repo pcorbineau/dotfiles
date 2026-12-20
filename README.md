@@ -93,7 +93,8 @@ wsl -d NixOS
 
 - User is now `pcorbineau` with fish + oh-my-posh, passwordless sudo on WSL.
 - `~/.config/nvim` is cloned on first home-manager activation.
-- The Noctalia suite is enabled on WSL too: there is no greeter/display manager. Inside a WSLg session (with `WAYLAND_DISPLAY` set), run `wsl-desktop` to start Umbriel as a nested Wayland compositor; Noctalia autostarts inside it. This is experimental (WSLg/OpenGL support may vary); if rendering fails try `WLR_RENDERER=pixman wsl-desktop`.
+- The Noctalia suite is enabled on WSL too: there is no greeter/display manager. Inside a WSLg session (with `WAYLAND_DISPLAY` set), `wsl-desktop` starts Umbriel as a nested Wayland compositor; Noctalia autostarts inside it.
+  - Current limitation (Umbriel 1.1.0 on WSLg): Umbriel's fx_renderer requires a DRM render node (`/dev/dri`), which WSLg does not expose, so `wsl-desktop` currently fails with `Cannot create GLES2 renderer: no DRM FD available`. All packages, configs and the launcher are installed and ready; the full desktop works on bare metal and will work here once WSLg provides a DRM/EGL render node (or Umbriel gains a non-DRM renderer).
 - Switch profile with `sudo nixos-rebuild switch --flake /path/to/dotfiles#wsl-pro` (personal is the default).
 
 ### Bare metal (future)
