@@ -28,6 +28,9 @@
     Service = {
       ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/.ssh";
       ExecStart = "${pkgs.proton-pass-cli}/bin/pass-cli ssh-agent start --socket-path %h/.ssh/proton-pass-agent.sock";
+      Environment = [
+        "PROTON_PASS_KEY_PROVIDER=fs"
+      ];
       Restart = "on-failure";
       RestartSec = 10;
     };
