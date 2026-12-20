@@ -1,0 +1,128 @@
+# Pinned Windows packages managed by scripts/windows_packages.py.
+#
+# Each [[package]] entry needs a name, a pinned version, and at least one of:
+#   winget = "<winget package id>"   (preferred)
+#   choco  = "<chocolatey package id>" (fallback, or primary when winget has no package)
+#
+# Upgrade a package by bumping its `version` here, then run:
+#   python scripts/windows_packages.py apply
+#
+# Versions below match the currently installed versions on this machine.
+
+[[package]]
+name = "Git"
+winget = "Git.Git"
+choco = "git"
+version = "2.51.0"
+
+[[package]]
+name = "Neovim"
+winget = "Neovim.Neovim"
+choco = "neovim"
+version = "0.13.0"
+
+[[package]]
+name = "delta"
+winget = "dandavison.delta"
+version = "0.18.2"
+
+[[package]]
+name = "lsd"
+winget = "lsd-rs.lsd"
+version = "1.1.5"
+
+[[package]]
+name = "lazygit"
+winget = "JesseDuffield.lazygit"
+choco = "lazygit"
+version = "0.55.1"
+
+[[package]]
+name = "ripgrep"
+winget = "BurntSushi.ripgrep.MSVC"
+choco = "ripgrep"
+version = "14.1.1"
+
+[[package]]
+name = "fd"
+winget = "sharkdp.fd"
+choco = "fd"
+version = "10.3.0"
+
+[[package]]
+name = "Oh My Posh"
+winget = "JanDeDobbeleer.OhMyPosh"
+version = "26.25.0"
+
+[[package]]
+name = "Clink"
+winget = "chrisant996.Clink"
+version = "1.9.37"
+
+[[package]]
+name = "PowerShell"
+winget = "Microsoft.PowerShell"
+version = "7.7.1.0"
+
+[[package]]
+name = "VS Code"
+winget = "Microsoft.VisualStudioCode"
+version = "1.150.0"
+
+[[package]]
+name = "CMake"
+winget = "Kitware.CMake"
+version = "4.1.1"
+
+[[package]]
+name = "Ninja"
+winget = "Ninja-build.Ninja"
+version = "1.13.2"
+
+[[package]]
+name = "LLVM"
+winget = "LLVM.LLVM"
+choco = "llvm"
+version = "21.1.8"
+
+[[package]]
+name = "Rustup"
+winget = "Rustlang.Rustup"
+version = "1.28.2"
+
+[[package]]
+name = "Go"
+winget = "GoLang.Go"
+choco = "golang"
+version = "1.25.3"
+
+[[package]]
+name = "Node.js 22"
+winget = "OpenJS.NodeJS.22"
+version = "22.20.0"
+
+[[package]]
+name = "Python 3.13"
+winget = "Python.Python.3.13"
+version = "3.13.11"
+
+[[package]]
+name = "Lua Language Server"
+winget = "LuaLS.lua-language-server"
+version = "3.17.1"
+
+[[package]]
+name = "glab"
+winget = "GLab.GLab"
+version = "1.72.0"
+
+[[package]]
+name = "GitHub CLI"
+winget = "GitHub.cli"
+version = "2.106.1"
+
+# Example of the Chocolatey fallback: winget has no Monaspace Nerd Font package.
+[[package]]
+name = "Monaspace Nerd Font"
+choco = "nerd-fonts-Monaspace"
+version = "3.4.0"
