@@ -4,7 +4,14 @@
   # Install Neovim without home-manager's `programs.neovim`, because that module
   # manages ~/.config/nvim/init.lua and would overwrite the init.lua of the
   # pcorbineau/neovim git clone with a store symlink.
-  home.packages = [ pkgs.neovim ];
+  #
+  # nvim-treesitter (main branch, Neovim 0.12+) installs parsers using the
+  # standalone tree-sitter CLI, tar/curl and a C compiler.
+  home.packages = [
+    pkgs.neovim
+    pkgs.tree-sitter
+    pkgs.gcc
+  ];
 
   home.sessionVariables = {
     EDITOR = "nvim";
