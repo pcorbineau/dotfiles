@@ -51,12 +51,12 @@
       ];
 
       hostModules = {
-        wsl = ./hosts/wsl;
-        desktop = ./hosts/desktop;
+        wsl = ./nixos/hosts/wsl;
+        desktop = ./nixos/hosts/desktop;
       };
       profileModules = {
-        personal = ./profiles/personal;
-        pro = ./profiles/pro;
+        personal = ./nixos/profiles/personal;
+        pro = ./nixos/profiles/pro;
       };
 
       mkHost =
@@ -81,7 +81,7 @@
                 hostName = host;
                 profileName = profile;
               };
-              home-manager.users.pcorbineau = import ./home;
+              home-manager.users.pcorbineau = import ./nixos/home;
             }
           ];
         };

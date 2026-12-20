@@ -10,8 +10,10 @@ Monorepo for Windows + NixOS configuration, with a `core/` + `profiles/` layout.
 ## Layout
 
 ```
+flake.nix                 nixosConfigurations: {wsl,desktop}-{personal,pro}
 core/                     Shared configs
-  git/gitconfig.common      shared git settings + includeIf for tpac dirs
+  git/gitconfig.common      shared git settings
+  git/gitconfig.includeIf   includeIf for tpac work dirs
   shell/oh-my-posh/         oh-my-posh theme (fish + used as baseline)
   config/{lsd,lazygit,opencode,btop,noctalia,umbriel,luciole}/
 profiles/
@@ -24,7 +26,6 @@ windows/
   clink/clink_settings      Clink settings
 scripts/apply.py            Windows applier (and capture/status)
 nixos/
-  flake.nix                 nixosConfigurations: {wsl,desktop}-{personal,pro}
   hosts/{wsl,desktop}/      host-specific NixOS modules
   modules/                  base + Noctalia desktop + WSLg nested launcher
   home/                     home-manager modules (fish/OMP, git, nvim, CLI, Noctalia)
@@ -78,9 +79,9 @@ The flake outputs four configurations: `wsl-personal`, `wsl-pro`, `desktop-perso
 Clone the repo inside the NixOS distro (e.g. `/home/pcorbineau/dotfiles` or `/home/nixos/dotfiles` before the rename) and switch as root for the first rebuild because the default user changes from `nixos` to `pcorbineau`:
 
 ```sh
-sudo nixos-rebuild switch --flake /path/to/dotfiles/nixos#wsl-personal
+sudo nixos-rebuild switch --flake /path/to/dotfiles#wsl-personal
 # or from Windows while the default user is still nixos:
-# wsl -d NixOS -u root -- nixos-rebuild switch --flake /mnt/c/Users/pcorbineau/dotfiles/nixos#wsl-personal
+# wsl -d NixOS -u root -- nixos-rebuild switch --flake /mnt/c/Users/pcorbineau/dotfiles#wsl-personal
 ```
 
 Then terminate and reopen the distro:
@@ -93,13 +94,13 @@ wsl -d NixOS
 - User is now `pcorbineau` with fish + oh-my-posh, passwordless sudo on WSL.
 - `~/.config/nvim` is cloned on first home-manager activation.
 - The Noctalia suite is enabled on WSL too: there is no greeter/display manager. Inside a WSLg session (with `WAYLAND_DISPLAY` set), run `wsl-desktop` to start Umbriel as a nested Wayland compositor; Noctalia autostarts inside it. This is experimental (WSLg/OpenGL support may vary); if rendering fails try `WLR_RENDERER=pixman wsl-desktop`.
-- Switch profile with `sudo nixos-rebuild switch --flake /path/to/dotfiles/nixos#wsl-pro` (personal is the default).
+- Switch profile with `sudo nixos-rebuild switch --flake /path/to/dotfiles#wsl-pro` (personal is the default).
 
 ### Bare metal (future)
 
 1. Replace `nixos/hosts/desktop/hardware-configuration.nix` with the output of `nixos-generate-config --root /mnt` from the real install media.
 2. Change the initial password (`changeme`) in `nixos/hosts/desktop/default.nix` (or set `hashedPasswordFile`).
-3. Install/switch with `sudo nixos-rebuild switch --flake /path/to/dotfiles/nixos#desktop-personal` (or `desktop-pro`).
+3. Install/switch with `sudo nixos-rebuild switch --flake /path/to/dotfiles#desktop-personal` (or `desktop-pro`).
 4. The Noctalia Greeter (greetd) is the only display manager; pick the Umbriel session at login. Noctalia's Wi-Fi/Bluetooth/battery features use NetworkManager, BlueZ, UPower and power-profiles-daemon, enabled in that host.
 
 Noctalia-family flake inputs (`noctalia`, `umbriel`, `luciole`) use their `cachix` branches and intentionally do **not** follow the root `nixpkgs` so the binary cache (`https://noctalia.cachix.org`) hits. Keep it that way unless you are fine compiling locally.
