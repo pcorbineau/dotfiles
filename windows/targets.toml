@@ -1,0 +1,34 @@
+# Windows deployment manifest consumed by scripts/apply.py.
+# Targets may be "~/..." (relative to the user home) or start with
+# %LOCALAPPDATA% / %APPDATA%. Sources are relative to the repo root.
+#
+# Optional profile-specific entries can be added in
+# profiles/<profile>/windows/targets.toml using the same format.
+
+# Directories owned entirely by the dotfiles repo -> NTFS directory junctions.
+[[junction]]
+source = "core/config/lsd"
+target = "~/.config/lsd"
+
+[[junction]]
+source = "core/config/lazygit"
+target = "~/.config/lazygit"
+
+[[junction]]
+source = "core/config/btop"
+target = "~/.config/btop"
+
+# Single files -> copy (leaves generated/sibling files untouched).
+[[copy]]
+source = "core/config/opencode/opencode.jsonc"
+target = "~/.config/opencode/opencode.jsonc"
+
+[[copy]]
+source = "windows/terminal/settings.json"
+target = "%LOCALAPPDATA%/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json"
+capture = true
+
+[[copy]]
+source = "windows/clink/clink_settings"
+target = "%LOCALAPPDATA%/clink/clink_settings"
+capture = true

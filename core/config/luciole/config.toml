@@ -1,0 +1,4 @@
+# Baseline Luciole file manager settings.
+[browser]
+view_mode = "grid"
+show_hidden = false

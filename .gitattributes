@@ -1,0 +1,3 @@
+# Keep text files LF in the repo and working tree on every OS (important for Nix,
+# fish, and Linux-side configs; CRLF is not wanted there).
+* text=auto eol=lf

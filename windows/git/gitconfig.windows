@@ -1,0 +1,3 @@
+# Windows-only Git settings.
+[core]
+	longpaths = true

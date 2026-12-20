@@ -1,0 +1,8 @@
+# Appended after the profile identity so it overrides it for work repositories.
+# Work repositories under these directories use the pro identity (tpac.gitconfig)
+# even when the personal profile is active.
+[includeIf "gitdir/i:~/dev/tpac/"]
+	path = ~/.config/git/tpac.gitconfig
+
+[includeIf "gitdir/i:~/workspaces/tpac/"]
+	path = ~/.config/git/tpac.gitconfig
