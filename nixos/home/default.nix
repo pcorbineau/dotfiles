@@ -9,6 +9,7 @@
     ./cli.nix
     ./noctalia.nix
     ./dev.nix
+    ./secrets.nix
   ];
 
   home = {
