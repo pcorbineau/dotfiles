@@ -1,45 +1,47 @@
-# Windows dotfiles
+# Windows
 
-Requirements: Python 3.11+ (uses `tomllib`), Git, `winget`; Chocolatey only for packages without a Winget package or as fallback.
+![Windows Terminal with PowerShell 7, lsd, Neovim and lazygit](../assets/windows-terminal.png)
 
-## Apply dotfiles
+*Preview of the Windows Terminal setup.*
+
+## Dotfiles
+
+Needs Python 3.11+ and Git.
 
 ```powershell
 cd C:\Users\pcorbineau\dotfiles
-
-python .\scripts\apply.py apply --profile personal --dry-run   # preview
-python .\scripts\apply.py apply --profile personal             # apply
-python .\scripts\apply.py status --profile personal            # verify sync
-python .\scripts\apply.py capture                              # pull WT/Clink changes back into repo
+python .\scripts\apply.py apply --profile personal --dry-run
+python .\scripts\apply.py apply --profile personal
+python .\scripts\apply.py status --profile personal
 ```
 
-Switch profiles with `--profile pro` (currently only changes Git identity) and inspect with `status --profile pro`.
+Use `--profile pro` for the work Git identity. `apply.py`:
 
-`apply.py` manages:
+- generates `~/.gitconfig` from `core/git/` + `profiles/<profile>/git.gitconfig` and writes `~/.config/git/tpac.gitconfig` for work folders;
+- junctions `~/.config/lsd`, `~/.config/lazygit` and `~/.config/btop` into the repo;
+- copies `opencode.jsonc`, Windows Terminal settings and Clink settings;
+- clones or fast-forwards `pcorbineau/neovim` into `~/.config/nvim` and sets `XDG_CONFIG_HOME=%USERPROFILE%\.config`;
+- sets optional user env vars from `profiles/<profile>/env.toml` (non-secret values only, they end up in the registry plain text);
+- supports extra `[[junction]]` / `[[copy]]` entries in `profiles/<profile>/windows/targets.toml`.
 
-- `~/.gitconfig` rendered from `core/git/gitconfig.common` + `windows/git/gitconfig.windows` + `profiles/<profile>/git.gitconfig` + `core/git/gitconfig.includeIf`; also writes `~/.config/git/tpac.gitconfig` for work directories.
-- NTFS directory junctions: `~/.config/lsd`, `~/.config/lazygit`, `~/.config/btop`.
-- File copies: `~/.config/opencode/opencode.jsonc`, Windows Terminal `settings.json`, `%LOCALAPPDATA%\clink\clink_settings`.
-- Neovim: clones/fast-forwards `pcorbineau/neovim` into `~/.config/nvim` and sets `XDG_CONFIG_HOME=%USERPROFILE%\.config`. Needs the official `tree-sitter` CLI (>= 0.26.1, not npm) and a C compiler in PATH for the configured parser install-all.
-- Optional profile env: `profiles/<profile>/env.toml` entries are set as user environment variables. **Non-secret values only** (e.g. region, hostnames) — they live in plain text in the registry. Never put tokens or passwords there; use Proton Pass `pass://` references instead.
-- Optional profile files: `profiles/<profile>/windows/targets.toml` supports extra `[[junction]]` / `[[copy]]` entries using the same format as `windows/targets.toml`.
+Anything it replaces is backed up as `*.bak-<timestamp>`. If you change Windows Terminal or Clink settings from their UI, run `python .\scripts\apply.py capture` and commit the result.
 
-Files that differ from the repo are backed up as `*.bak-<timestamp>` before being replaced. Windows Terminal rewrites its own `settings.json` when edited via the UI; run `capture` to bring changes back into the repo.
+Neovim treesitter on Windows needs the official `tree-sitter` CLI (>= 0.26.1, not the npm package) and a C compiler in `PATH`.
 
-## Pinned packages (Winget + Chocolatey fallback)
+## Pinned packages
 
-Package pins live in `windows/packages.toml`:
+Pins live in `windows/packages.toml`:
 
 ```toml
 [[package]]
 name = "Git"
 winget = "Git.Git"
-choco = "git"          # fallback if winget package is missing/fails
+choco = "git"
 version = "2.51.0"
 
 [[package]]
 name = "Monaspace Nerd Font"
-choco = "nerd-fonts-Monaspace"   # winget has no package for this example
+choco = "nerd-fonts-Monaspace"  # no winget package for this one
 version = "3.4.0"
 ```
 
@@ -50,26 +52,12 @@ python .\scripts\windows_packages.py apply
 python .\scripts\windows_packages.py apply --only Git lazygit
 ```
 
-How it works:
-
-- `winget` is preferred. In `packages.toml` entries with both `winget` and `choco`, Winget is tried first; if the package does not exist in Winget or the Winget command fails, Chocolatey is used as fallback.
-- `choco`-only entries (e.g. `Monaspace Nerd Font`) are installed/updated through Chocolatey.
-- Versions are pinned; bump `version` in `packages.toml` then run `apply`. Installed versions are checked with `winget list` / `choco list`.
-- Chocolatey actions require an **elevated** terminal (Run as Administrator); Winget actions usually run as the user.
-- Current `status` on this machine: all pinned packages match installed versions.
+Winget is used first. When an entry has both `winget` and `choco`, Chocolatey is used if the Winget package doesn't exist or the Winget command fails. Entries with only `choco` (like the Monaspace Nerd Font) go straight to Chocolatey; those commands need an elevated terminal. To update a package, bump its `version` and run `apply`.
 
 ## Windows Terminal
 
-`settings.json` is managed by `apply.py` and deployed to `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json`.
+`windows/terminal/settings.json` is deployed by `apply.py`. It has `NixOS-Dotfiles`, PowerShell 7 as the default, the VS 2022 and VS 18 developer command prompts, and keeps `Windows PowerShell` hidden so Terminal doesn't add it back to the menu.
 
-- Profiles include `NixOS-Dotfiles` (`wsl.exe -d NixOS-Dotfiles --cd /home/pcorbineau`), `PowerShell 7` as default, `Developer Command Prompt for VS 2022` and `VS 18`.
-- `Windows PowerShell` is kept as a hidden profile so Windows Terminal does not re-add it visibly.
-- If you change settings in the Windows Terminal UI, run `python .\scripts\apply.py capture`, then commit.
+## Proton Pass
 
-## Secrets (Proton Pass)
-
-- No secrets are stored in this repo. Use Proton Pass items and `pass://vault/item/field` references in `.env` files.
-- Windows has Proton Pass desktop and `pass-cli` at `%LOCALAPPDATA%\Programs\ProtonPass` (on user PATH).
-- Login: `pass-cli login`; session/key is stored in Windows Credential Manager.
-- Inject: `pass-cli run --env-file .env -- <command>` or `pass-cli inject --in-file template --out-file output`.
-- SSH keys: import/store in Proton Pass; existing `GitHub - Fractal Windows 11` key is in the Personal vault.
+`pass-cli` is in `%LOCALAPPDATA%\Programs\ProtonPass` and on the user PATH. Log in once with `pass-cli login`. Use `pass-cli run --env-file .env -- <cmd>` for processes and `pass-cli inject` for templates; `.env` files should only contain `pass://vault/item/field` references. The GitHub SSH key is stored in the Personal vault. No secret values belong in this repo or in `env.toml`.
