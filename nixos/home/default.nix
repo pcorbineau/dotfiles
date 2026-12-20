@@ -7,6 +7,7 @@
     ./nvim.nix
     ./cli.nix
     ./noctalia.nix
+    ./dev.nix
   ];
 
   home = {
