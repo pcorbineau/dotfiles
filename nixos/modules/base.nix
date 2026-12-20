@@ -18,8 +18,13 @@
     isNormalUser = true;
     description = "Paul Corbineau";
     extraGroups = [ "wheel" ];
-    shell = pkgs.fish;
+    shell = pkgs.nushell;
   };
+
+  environment.shells = with pkgs; [
+    nushell
+    fish
+  ];
 
   programs.fish.enable = true;
 

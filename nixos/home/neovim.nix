@@ -19,4 +19,9 @@
     vi = "nvim";
     vim = "nvim";
   };
+
+  programs.nushell.shellAliases = {
+    vi = "nvim";
+    vim = "nvim";
+  };
 }

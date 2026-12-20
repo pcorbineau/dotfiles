@@ -2,7 +2,7 @@
 
 ![Noctalia desktop with fastfetch](../assets/nixos-desktop.png)
 
-*Preview of the Noctalia desktop with fish and fastfetch. WSLg can't run Umbriel yet; this is what bare metal will look like.*
+*Preview of the Noctalia desktop with fastfetch. WSLg can't run Umbriel yet; this is what bare metal will look like.*
 
 The flake is at the repo root. Configurations: `.#wsl-personal`, `.#wsl-pro`, `.#desktop-personal`, `.#desktop-pro`.
 
@@ -26,10 +26,10 @@ wsl --terminate NixOS-Dotfiles
 
 - `nixos/hosts/wsl/` — NixOS-WSL, user `pcorbineau`, no greeter, base + desktop + `wsl-desktop`.
 - `nixos/hosts/desktop/` — bare-metal skeleton. Replace `hardware-configuration.nix`, change `changeme`, then switch to `.#desktop-personal`. NetworkManager, Bluetooth, UPower, power-profiles-daemon and the Noctalia Greeter are enabled; keep the greeter as the only display manager.
-- `nixos/modules/base.nix` — flakes, Noctalia Cachix cache, fish, minimal tools.
+- `nixos/modules/base.nix` - flakes, Noctalia Cachix cache, Nushell (fish as fallback), minimal tools.
 - `nixos/modules/desktop-noctalia.nix` — Umbriel, Luciole, GVfs, portals, kitty, Monaspace Nerd Font.
 - `nixos/home/` — home-manager modules:
-  - `shell.nix`: fish + oh-my-posh
+  - `shell.nix`: Nushell + oh-my-posh (fish remains as fallback)
   - `git.nix`: `~/.gitconfig` from `core/git/` and `profiles/<profile>/git.gitconfig`
   - `neovim.nix`: neovim, `tree-sitter` CLI and gcc
   - `nvim.nix`: clones `pcorbineau/neovim` into `~/.config/nvim` (don't enable HM `programs.neovim`, it overwrites `init.lua`)
@@ -65,7 +65,7 @@ cmake --build --preset conan-release
 
 ## Proton Pass
 
-`pass-cli login` once (open the printed URL in your browser). The key provider is `fs`, so the login survives WSL restarts. SSH keys in Proton Pass are served by `proton-pass-ssh-agent.service`; `SSH_AUTH_SOCK` is exported for fish. Check with:
+`pass-cli login` once (open the printed URL in your browser). The key provider is `fs`, so the login survives WSL restarts. SSH keys in Proton Pass are served by `proton-pass-ssh-agent.service`; `SSH_AUTH_SOCK` is exported in Nushell and fish. Check with:
 
 ```sh
 systemctl --user status proton-pass-ssh-agent
