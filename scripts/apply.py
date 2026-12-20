@@ -404,18 +404,18 @@ def broadcast_env_change() -> None:
 def set_user_env_windows(name: str, value: str, dry_run: bool) -> bool:
     current = get_user_env_windows(name)
     if current == value:
-        print(f"  up to date: env {name}={value}")
+        print(f"  up to date: env {name}")
         return False
     if dry_run:
-        old = f" (currently {current!r})" if current is not None else ""
-        print(f"  would set user env {name}={value}{old}")
+        state = "would update" if current is not None else "would set"
+        print(f"  {state} user env {name}")
         return True
 
     import winreg
 
     with winreg.CreateKey(winreg.HKEY_CURRENT_USER, "Environment") as key:
         winreg.SetValueEx(key, name, 0, winreg.REG_SZ, value)
-    print(f"  set user env {name}={value}")
+    print(f"  set user env {name}")
     return True
 
 
@@ -510,9 +510,9 @@ def status_windows(profile: str) -> int:
                 continue
             actual = get_user_env_windows(key)
             if actual == value:
-                print(f"  ok: {key}={value}")
+                print(f"  ok: env {key}")
             else:
-                print(f"  differs: {key}={actual!r} (expected {value!r})")
+                print(f"  differs: env {key} (expected pinned value)")
                 problems += 1
 
     print(f"\n{'Everything is in sync.' if problems == 0 else f'{problems} item(s) need attention.'}")

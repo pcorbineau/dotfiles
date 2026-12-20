@@ -1,3 +1,11 @@
+# Secrets / rendered env files (only pass:// reference templates are committed)
+.env
+.env.*
+*.env
+*.tpl.out
+*.pem
+auth.json
+
 # Python
 __pycache__/
 *.py[cod]

@@ -21,7 +21,7 @@ Switch profiles with `--profile pro` (currently only changes Git identity) and i
 - NTFS directory junctions: `~/.config/lsd`, `~/.config/lazygit`, `~/.config/btop`.
 - File copies: `~/.config/opencode/opencode.jsonc`, Windows Terminal `settings.json`, `%LOCALAPPDATA%\clink\clink_settings`.
 - Neovim: clones/fast-forwards `pcorbineau/neovim` into `~/.config/nvim` and sets `XDG_CONFIG_HOME=%USERPROFILE%\.config`. Needs the official `tree-sitter` CLI (>= 0.26.1, not npm) and a C compiler in PATH for the configured parser install-all.
-- Optional profile env: `profiles/<profile>/env.toml` entries are set as user environment variables.
+- Optional profile env: `profiles/<profile>/env.toml` entries are set as user environment variables. **Non-secret values only** (e.g. region, hostnames) — they live in plain text in the registry. Never put tokens or passwords there; use Proton Pass `pass://` references instead.
 - Optional profile files: `profiles/<profile>/windows/targets.toml` supports extra `[[junction]]` / `[[copy]]` entries using the same format as `windows/targets.toml`.
 
 Files that differ from the repo are backed up as `*.bak-<timestamp>` before being replaced. Windows Terminal rewrites its own `settings.json` when edited via the UI; run `capture` to bring changes back into the repo.

@@ -7,6 +7,16 @@ Monorepo for Windows and NixOS (WSL today, bare metal later).
 - **Secrets**: Proton Pass only. The repo stores `pass://vault/item/field` references, never values.
 - **Profiles**: `core/` + `profiles/personal/` or `profiles/pro/` (git identity and future profile-only settings).
 
+## Secrets in Proton Pass
+
+Store in Proton Pass (never in this repo, Nix store, shell rc files, or HKCU env):
+
+- **SSH keys** (`SSH Key` items) for auth/signing — served by `pass-cli ssh-agent`.
+- **Tokens/PATs**: GitHub, GitLab, npm/PyPI/registry, AI provider keys (e.g. opencode), AWS/Azure credentials, Docker registry tokens.
+- Keep **Personal** and **Work-TPAC** in separate vaults; use one item per service and custom field names matching the env var (`GITHUB_TOKEN`, `GITLAB_TOKEN`, ...).
+- Commit only reference templates like `GITHUB_TOKEN=pass://Personal/GitHub - Personal/GITHUB_TOKEN`; inject with `pass-cli run --env-file <tpl> -- <cmd>` (or `pass-cli inject` for config files).
+- Non-secrets (user/email, hostnames, regions, tenant/client IDs) are fine in git.
+
 ## Layout
 
 ```
