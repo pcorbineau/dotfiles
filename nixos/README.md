@@ -1,8 +1,8 @@
 # NixOS
 
-![Noctalia desktop preview](../assets/nixos-desktop.png)
+![Noctalia desktop with fastfetch](../assets/nixos-desktop.png)
 
-*Preview of the Noctalia desktop. WSLg can't run Umbriel yet, this is what bare metal will look like.*
+*Preview of the Noctalia desktop with fish and fastfetch. WSLg can't run Umbriel yet; this is what bare metal will look like.*
 
 The flake is at the repo root. Configurations: `.#wsl-personal`, `.#wsl-pro`, `.#desktop-personal`, `.#desktop-pro`.
 

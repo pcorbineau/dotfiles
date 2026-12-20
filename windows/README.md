@@ -1,8 +1,8 @@
 # Windows
 
-![Windows Terminal with PowerShell 7, lsd, Neovim and lazygit](../assets/windows-terminal.png)
+![Windows Terminal: cmd.exe + Clink + Oh My Posh with fastfetch and lazygit](../assets/windows-terminal.png)
 
-*Preview of the Windows Terminal setup.*
+*Preview of the Windows Terminal setup: cmd.exe with Clink + Oh My Posh on the left, lazygit on the right.*
 
 ## Dotfiles
 

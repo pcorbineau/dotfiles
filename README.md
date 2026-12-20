@@ -4,7 +4,7 @@ My Windows and NixOS setup in one repo. Windows is managed with a few Python scr
 
 | Windows | NixOS |
 | --- | --- |
-| ![Windows Terminal](assets/windows-terminal.png) | ![Noctalia desktop](assets/nixos-desktop.png) |
+| ![Windows Terminal: cmd + Clink + Oh My Posh](assets/windows-terminal.png) | ![Noctalia desktop with fastfetch](assets/nixos-desktop.png) |
 
 There are two profiles: `personal` and `pro` (work email `paul.corbineau@tpac-ndt.com`). Shared config is in `core/`; profile-only files live in `profiles/<name>/` (currently `git.gitconfig`). Repos under `~/dev/tpac/` and `~/workspaces/tpac/` pick the work email automatically through `includeIf`.
 
