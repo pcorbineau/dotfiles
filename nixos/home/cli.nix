@@ -1,6 +1,11 @@
 { config, pkgs, lib, ... }:
 
 {
+  # Shared CLI tools (installed for both personal and pro profiles, all hosts).
+  home.packages = [
+    pkgs.lsd
+  ];
+
   # Shared CLI configuration files (also deployed on Windows by scripts/apply.py).
   xdg.configFile = {
     "lsd/config.yaml".source = ../../core/config/lsd/config.yaml;
